@@ -1,0 +1,161 @@
+/* PROTOTYPE variant B — throwaway. */
+
+/* Drive capitals: undo the app's case transforms inside this dialog. */
+.proto-b-modal .modal-title,
+.proto-b-modal .dialog-label,
+.proto-b-modal .dialog-button {
+  text-transform: none;
+}
+
+.proto-b {
+  min-width: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+.proto-b-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-b-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.proto-b-push {
+  margin-left: auto;
+}
+
+.proto-b-stack {
+  display: inline-flex;
+}
+
+.proto-b-stack .proto-b-avatar + .proto-b-avatar {
+  margin-left: -6px;
+}
+
+.proto-b-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+  background-color: var(--color-green-primary);
+  border: 2px solid var(--color-black);
+  border-radius: 50%;
+}
+
+.proto-b-badge {
+  padding: 1px 6px;
+  color: var(--color-warning);
+  border: var(--border-thickness) solid var(--color-warning-dim);
+}
+
+.proto-b-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-b-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.proto-b-card {
+  padding: var(--spacing-xs);
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-b-who {
+  display: flex;
+  flex: 1 1 140px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.proto-b-name {
+  overflow-wrap: anywhere;
+}
+
+.proto-b-wrap {
+  overflow-wrap: anywhere;
+}
+
+.proto-b-block {
+  display: block;
+}
+
+.proto-b-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-left: auto;
+}
+
+.proto-b-select {
+  width: auto;
+}
+
+.proto-b-number {
+  width: 72px;
+}
+
+.proto-b-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.proto-b-radios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.proto-b-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.proto-b-url {
+  display: block;
+  padding: var(--spacing-xs);
+  overflow-wrap: anywhere;
+  border: var(--border-thickness) dashed var(--color-green-dim);
+}
+
+.proto-b-big {
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-md);
+}
+
+.proto-b-text-button {
+  align-self: flex-start;
+  padding: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+}

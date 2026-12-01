@@ -1,0 +1,353 @@
+/* PROTOTYPE variant C — right-side share panel. Throwaway. */
+
+.proto-c-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  background-color: rgb(0 0 0 / 45%);
+}
+
+.proto-c-panel {
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border-left: var(--border-thickness) solid var(--color-green-primary);
+  box-shadow: var(--glow-green);
+}
+
+.proto-c-panel *,
+.proto-c-panel *::before,
+.proto-c-panel *::after {
+  box-sizing: border-box;
+}
+
+.proto-c-header {
+  flex-shrink: 0;
+  padding: var(--spacing-sm) var(--spacing-md) 0;
+  border-bottom: var(--border-thickness) solid var(--color-green-primary);
+}
+
+.proto-c-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.proto-c-title {
+  margin: var(--spacing-xs) 0 var(--spacing-sm);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.proto-c-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.proto-c-tab {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-xs) 4px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+.proto-c-tab--active {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-green-primary);
+}
+
+.proto-c-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.proto-c-handoff {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-warning-bg);
+  border-bottom: var(--border-thickness) solid var(--color-warning);
+}
+
+.proto-c-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+}
+
+.proto-c-text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proto-c-small {
+  font-size: var(--font-size-xs);
+}
+
+.proto-c-button {
+  text-transform: none;
+}
+
+.proto-c-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: var(--border-thickness) solid var(--color-green-primary);
+}
+
+.proto-c-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+  background-color: var(--color-green-darker);
+}
+
+.proto-c-chip-remove,
+.proto-c-remove {
+  flex-shrink: 0;
+  padding: 0 4px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-md);
+  line-height: 1;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.proto-c-chip-remove:hover,
+.proto-c-remove:hover {
+  color: var(--color-error);
+}
+
+.proto-c-chip-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 4px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.proto-c-chip-input::placeholder {
+  color: var(--color-text-dim);
+}
+
+.proto-c-lookup {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.proto-c-ok {
+  color: var(--color-text-primary);
+}
+
+.proto-c-warn {
+  color: var(--color-warning);
+}
+
+.proto-c-send-row,
+.proto-c-row-actions,
+.proto-c-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.proto-c-send-row .proto-c-select {
+  flex: 1;
+}
+
+.proto-c-select {
+  width: auto;
+  min-width: 84px;
+}
+
+.proto-c-number {
+  width: 80px;
+}
+
+.proto-c-link-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.proto-c-group {
+  margin-top: var(--spacing-sm);
+}
+
+.proto-c-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-c-person {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) 0;
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-c-person--waiting {
+  align-items: flex-start;
+}
+
+.proto-c-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-background);
+  background-color: var(--color-green-dim);
+  border-radius: 50%;
+}
+
+.proto-c-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.proto-c-name {
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.proto-c-owner {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.proto-c-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.proto-c-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: var(--spacing-sm);
+  font-family: var(--font-family-mono);
+  text-align: left;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  background: none;
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-c-card--on {
+  background-color: var(--color-green-darker);
+  border-color: var(--color-green-primary);
+  box-shadow: var(--glow-green);
+}
+
+.proto-c-link-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.proto-c-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.proto-c-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-top: var(--border-thickness) solid var(--color-green-primary);
+}
+
+.proto-c-status {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Beat the global dialog rules whatever the stylesheet order. */
+.proto-c-panel .dialog-label,
+.proto-c-panel .proto-c-button {
+  text-transform: none;
+}
+
+.proto-c-panel .proto-c-select {
+  width: auto;
+  min-width: 84px;
+}
+
+.proto-c-panel .proto-c-number {
+  width: 80px;
+}
+
+.proto-c-panel .proto-c-link-field {
+  width: auto;
+}
+
+/* Keep the footer clear of the prototype switcher bar, fixed at the bottom. */
+.proto-c-panel {
+  padding-bottom: 72px;
+}
+
+@media (max-width: 600px) {
+  .proto-c-panel {
+    padding-bottom: 132px;
+  }
+}

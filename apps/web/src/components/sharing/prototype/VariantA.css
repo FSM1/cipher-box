@@ -1,0 +1,234 @@
+/* PROTOTYPE variant A — Drive single pane. */
+
+.proto-a {
+  min-width: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.proto-a .dialog-button {
+  text-transform: none;
+}
+
+.proto-a-text {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proto-a-heading {
+  margin: var(--spacing-xs) 0 var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.proto-a-handoff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: var(--border-thickness) solid var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.proto-a-linkrow {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+  min-width: 0;
+}
+
+.proto-a-url {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-xs);
+}
+
+.proto-a-dismiss {
+  align-self: flex-end;
+}
+
+.proto-a-chipbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  padding: 4px var(--spacing-xs);
+  border: var(--border-thickness) solid var(--color-green-primary);
+}
+
+.proto-a-chip {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: var(--border-thickness) solid var(--color-green-dim);
+  background-color: var(--color-green-darker);
+}
+
+.proto-a-chip-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.proto-a-chip-x,
+.proto-a-linkbtn {
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.proto-a-linkbtn {
+  text-decoration: underline;
+}
+
+.proto-a-chip-input {
+  flex: 1;
+  min-width: 8ch;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.proto-a-draftrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.proto-a-select {
+  max-width: 100%;
+  padding: 4px;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-select--plain {
+  align-self: flex-start;
+  font-weight: var(--font-weight-semibold);
+}
+
+.proto-a-people {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-a-person,
+.proto-a-general-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding: 4px 0;
+}
+
+.proto-a-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-background);
+  background-color: var(--color-green-primary);
+  border-radius: 50%;
+}
+
+.proto-a-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.proto-a-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.proto-a-status {
+  font-size: var(--font-size-xs);
+  color: var(--color-warning);
+}
+
+.proto-a-owner {
+  color: var(--color-text-secondary);
+}
+
+.proto-a-small {
+  padding: 2px var(--spacing-xs);
+  font-size: var(--font-size-xs);
+}
+
+.proto-a-general {
+  padding-top: var(--spacing-xs);
+  border-top: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-linkopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding-left: 36px;
+}
+
+.proto-a-field {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.proto-a-number {
+  width: 7ch;
+  padding: 2px 4px;
+}
+
+.proto-a-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding-top: var(--spacing-xs);
+  border-top: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-done {
+  margin-left: auto;
+}
+
+.proto-a-advanced summary {
+  cursor: pointer;
+}
+
+.proto-a-advanced[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.proto-a-advanced > .dialog-button {
+  align-self: flex-start;
+}

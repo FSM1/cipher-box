@@ -7,6 +7,7 @@ import { InvitePage } from './routes/invite/InvitePage';
 import { LoginPage } from './routes/LoginPage';
 import { SettingsPage } from './routes/SettingsPage';
 import { SharedPage } from './routes/SharedPage';
+import { ShareDialogPrototypePage } from './routes/prototype/ShareDialogPrototypePage';
 import { INVITE_ROUTE } from './sharing/inviteLink';
 
 export function App() {
@@ -49,6 +50,10 @@ export function App() {
         />
         {/* No `RequireAuth`: a redirect would drop the fragment the link is. */}
         <Route path={INVITE_ROUTE} element={<InvitePage />} />
+        {/* PROTOTYPE: throwaway, DEV builds only. */}
+        {import.meta.env.DEV && (
+          <Route path="/prototype/share-dialog" element={<ShareDialogPrototypePage />} />
+        )}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
