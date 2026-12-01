@@ -103,7 +103,7 @@ release-please stays — in its boring, single-component mode:
   `cipher-box`, `include-component-in-tag: false` → tags are plain
   `vX.Y.Z`, starting at `v2.0.0`. One release PR, one CHANGELOG at the
   root, the same changelog-sections config. The GitHub App token mechanism
-  (`RELEASE_BOT_APP_ID` / `RELEASE_BOT_PRIVATE_KEY`) ports so release-PR
+  (`RELEASE_BOT_CLIENT_ID` / `RELEASE_BOT_PRIVATE_KEY`) ports so release-PR
   pushes still trigger CI. The key is an environment secret: in
   `release-bot` (deployment branch `main` only) for release-please, which
   uses it with `deployment: false` and so creates no deployment record, and
