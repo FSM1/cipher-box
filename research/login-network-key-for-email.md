@@ -59,7 +59,7 @@ Consequences:
   to look up.
 - A sharer cannot compute the verifier id from an email. Only the API can
   answer "email to subject". That answer is a people directory, and the API
-  can substitute it. This is finding F-6 again, one level down.
+  can substitute it. This is finding F-6 again, at the verifier id.
 
 ## Finding 2: the network lookup API, and what it returns
 
@@ -67,10 +67,13 @@ The API is `Torus.getPublicAddress(endpoints, nodePubs, {verifier, verifierId, e
 in `@toruslabs/torus.js`. It sends the JSON-RPC method `GetPubKeyOrKeyAssign`
 to every node. The call needs no token and no proof of identity.
 
-- **Pre-generation works.** The method name says it: the nodes return the key,
-  or assign one if the pair has none. The Web3Auth "Nodes and DKG" page states
-  that keys can be assigned before the owner logs in. The response carries
-  `is_new_key`.
+- **Pre-generation works.** The nodes return the key, or assign one if the
+  pair has none. The SDK relies on this: `TKeyTSS._initializeNewTSSKey` calls
+  `getTSSPubKey(tag, 0)` for an extended verifier id that the nodes never saw,
+  and uses the key that comes back. The response carries `is_new_key`. The
+  Web3Auth "Nodes and DKG" page also states that the nodes can assign keys
+  before the owner logs in, but that page describes the Torus network, not
+  Sapphire by name.
 - **Acceptance rule.** `thresholdSame` accepts a key when `floor(n/2) + 1`
   node responses are equal. The responses are plain JSON over HTTPS. They carry
   no signature that the client checks.
@@ -80,8 +83,9 @@ to every node. The call needs no token and no proof of identity.
   (one node), or else from the metadata service at `api.web3auth.io` (one
   party). No threshold covers the nonce.
 - **The hosted pregeneration API** returns a wallet address ("Core Kit/ SFA
-  Key wallet addresses"). An address is a hash of the key. It is not a public
-  key, so nothing can seal to it.
+  Key wallet addresses"). The docs page shows no response schema. I did not
+  confirm whether it also returns the public key coordinates. The SDK call
+  above returns them.
 
 With `extendedVerifierId = "<verifierId>\u0015<tssTag>\u0016<tssNonce>"`, the
 same RPC returns the public key of the **TSS server share** for that tag and
@@ -113,12 +117,12 @@ Consequences:
   key (the postbox key). A third party cannot read it. No node RPC returns it.
 - So the network gives three keys, and none is the identity key:
 
-| Key                                         | Before sign-up           | After sign-up              | Who holds the private key                                                                    |
-| ------------------------------------------- | ------------------------ | -------------------------- | -------------------------------------------------------------------------------------------- |
-| Postbox (OAuth) key, `oAuthKeyData`         | Yes (assigned on lookup) | Yes, same key              | The user after login; a node threshold; any party that can mint a valid JWT for the verifier |
-| SFA key, `finalKeyData`                     | Yes                      | Yes                        | As the postbox key; the nonce comes from one party                                           |
-| TSS server share key (extended verifier id) | Yes                      | Yes                        | The nodes only; no user ever holds it                                                        |
-| TSS key (CipherBox identity key)            | Does not exist           | Not returned by any lookup | The user (device share plus server share)                                                    |
+| Key                                         | Before sign-up           | After sign-up        | Who holds the private key                                                                    |
+| ------------------------------------------- | ------------------------ | -------------------- | -------------------------------------------------------------------------------------------- |
+| Postbox (OAuth) key, `oAuthKeyData`         | Yes (assigned on lookup) | Yes, same key        | The user after login; a node threshold; any party that can mint a valid JWT for the verifier |
+| SFA key, `finalKeyData`                     | Yes                      | Yes                  | As the postbox key; the nonce comes from one party                                           |
+| TSS server share key (extended verifier id) | Yes                      | Yes                  | The nodes only; no user ever holds it                                                        |
+| TSS key (CipherBox identity key)            | Does not exist           | No lookup returns it | The user (device share plus server share)                                                    |
 
 ## Finding 4: who can open a seal to the postbox key
 
@@ -127,15 +131,19 @@ the OAuth key for a v2 user. Core Kit keeps it in `state.postBoxKey`. Three
 parties can get the private key:
 
 1. **The user**, after any login.
-2. **A threshold of nodes** (3 of the 5 Sapphire hosts). The nodes hold Shamir
-   shares of it by design.
+2. **A majority of the nodes.** The nodes hold Shamir shares of it by design.
+   The bundled fallback list has 5 Sapphire mainnet hosts, so 3 of 5; the live
+   list is what the FND service returns.
 3. **Any party that can mint a JWT the verifier accepts.** For CipherBox this
    is the CipherBox API, because the API signs the identity token with its own
    JWKS key (ADR 0008). The API mints a token for a subject, calls
    `retrieveShares`, and gets the postbox key.
 
-So a grant sealed direct to the postbox key is open to the CipherBox server.
-That breaks closed security rule 3 of the map. The torus.js SDK also exposes
+So the CipherBox server can open a grant that a sharer seals direct to the
+postbox key. The owner decides whether this conflicts with closed security
+rule 3 of the map: Finding 5 shows that the same JWT mint already reaches the
+login secret of an account with no recovery phrase. The difference is that a
+postbox seal stays open to the API after a recovery phrase too. The torus.js SDK also exposes
 `importPrivateKey(..., overrideExistingKey: true)` under a valid JWT. I did not
 confirm the node policy for an override of an existing key.
 
@@ -155,7 +163,7 @@ call deletes the hashed factor.
 
 This is a reading of SDK source. I did not test it live. It is a property of
 the current login, not of the email share. The options brief must state it,
-because it sets the baseline that a network-anchored binding is compared with.
+because the brief compares a network-anchored binding with this baseline.
 
 ## Finding 6: who can lie about the public key
 
@@ -163,13 +171,13 @@ because it sets the baseline that a network-anchored binding is compared with.
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One node                             | Lie about `pubNonce`, so it can shift `finalKeyData`. It cannot shift `oAuthKeyData` alone.                                                                                                                                                                                                    |
 | Metadata service (`api.web3auth.io`) | Lie about `pubNonce` when no node returns one.                                                                                                                                                                                                                                                 |
-| 3 of 5 nodes                         | Return any `oAuthKeyData` they choose. They can also open any postbox key.                                                                                                                                                                                                                     |
+| A node majority (3 of 5)             | Return any `oAuthKeyData` they choose. They can also open any postbox key.                                                                                                                                                                                                                     |
 | Web3Auth the company                 | `NodeDetailManager.getNodeDetails` reads the node list from `api.web3auth.io/fnd-service`. The local list is only a fallback on error. All five Sapphire mainnet hosts are `node-N.node.web3auth.io`. So the company alone can direct the client to nodes it controls, and substitute any key. |
 | CipherBox API                        | Map an email to a subject it chooses (Finding 1). Mint a JWT and get the postbox private key (Finding 4).                                                                                                                                                                                      |
 
 I found no primary source that names the Sapphire node operators. The node
 operator list on the older Web3Auth infrastructure page describes the legacy
-network, so I do not carry it over.
+network, so this research does not use it.
 
 A design that reads the network key must read `oAuthKeyData`, not
 `finalKeyData`. Otherwise one node can shift the key.
@@ -186,18 +194,27 @@ id, reads `oAuthKeyData` from the nodes, fetches the binding, and verifies it.
   a normalized email, or a fixed hash of it). Today's random `subject_id` does
   not allow it.
 - Gives a contact code with no out-of-band exchange.
-- Substitution is open to the CipherBox API (JWT mint), a node threshold, and
+- Substitution is open to the CipherBox API (JWT mint), a node majority, and
   Web3Auth (node list). This equals the login trust before a recovery phrase.
   It is weaker than the login trust after a recovery phrase.
+- The postbox key is a secp256k1 key, and the signature is a new use of it.
+  Rule 4 puts all crypto in `crates/core`, so the host must hand the postbox
+  private key (Core Kit `state.postBoxKey`) to the engine, as it hands the
+  login secret now. The verify side needs the node lookup inside the engine
+  or a host seam.
 
 ### Option B: seal direct to the postbox key, before sign-up
 
 The sharer seals a pending grant to `oAuthKeyData` of a pre-assigned key. The
 recipient opens it after the first login.
 
-- The CipherBox API can open it (Finding 4). This breaks closed rule 3. It
-  fails unless the verifier moves to an external issuer that CipherBox does not
-  control. Then Google (or the OIDC issuer) and Web3Auth can still open it.
+- The CipherBox API can open it (Finding 4), also after a recovery phrase.
+  Only a move to an external issuer that CipherBox does not control removes
+  the API. Then Google (or the OIDC issuer) and Web3Auth can still open it.
+- The postbox key is secp256k1. `blueprint/core.md` seals to a person with
+  HPKE over X25519. The only secp256k1 seal is the in-repo ECIES that ADR 0015
+  keeps for the device-approval factor seal alone. So this option needs a new
+  seal primitive or an ADR 0015 amendment.
 - The TSS server share key is no option: no user ever holds its private key.
 
 ## Verdict
@@ -206,8 +223,8 @@ Yes, the network gives a key for a verifier id, before and after sign-up, with
 no token: `GetPubKeyOrKeyAssign` assigns one on lookup. But the key is the
 postbox (OAuth) key, never the CipherBox identity key, which is the Core Kit
 TSS key with a client-random share. Under the CipherBox custom verifier, the
-API can mint a JWT and get the postbox private key, so a direct seal to it is
-not zero-knowledge. Before sign-up, the network has no key that only the
+API can mint a JWT and get the postbox private key, so the API can open a
+direct seal to it, also after a recovery phrase. Before sign-up, the network has no key that only the
 recipient can open. After sign-up, the network can anchor a binding signature,
 but the CipherBox API and Web3Auth can both forge it. The verifier id is also
 an API-random subject, so an email lookup needs the API as a directory unless
