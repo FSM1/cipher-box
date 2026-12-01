@@ -2,17 +2,17 @@
 
 Research for [wayfinder research: what an attested TEE can do for sharing, as a last resort (#2560)](https://github.com/FSM1/cipher-box/issues/2560), under the map [wayfinder: sharing by email like Google Drive, with no contact-code exchange (#2556)](https://github.com/FSM1/cipher-box/issues/2556).
 
-Sources: `CONTEXT.md`, ADRs 0023, 0024, 0032 and 0083, `blueprint/core.md`, `blueprint/api.md` and `crates/core` on `main` at `cac33eb8c`; the decision threads [Design: record liveness and the republisher (cipher-box-next#24)](https://github.com/FSM1/cipher-box-next/issues/24) and [Design: API residual role and surface (cipher-box-next#34)](https://github.com/FSM1/cipher-box-next/issues/34); and the vendor and research pages that each section cites.
+Sources: `CONTEXT.md`, ADRs 0023, 0024, 0032 and 0083, `blueprint/core.md`, `blueprint/api.md` and `crates/core` on `main` at `7599d275b`; the decision threads [Design: record liveness and the republisher (cipher-box-next#24)](https://github.com/FSM1/cipher-box-next/issues/24) and [Design: API residual role and surface (cipher-box-next#34)](https://github.com/FSM1/cipher-box-next/issues/34); and the vendor and research pages that each section cites.
 
 ## Short answer
 
 - **Conversion agent: not with today's formats.** Conversion signs with the owner identity key and derives tags with the owner encryption subkey. Both keys are account-wide. An agent that holds them holds the whole account, not one scope (section 3.1).
 - **A wire change can limit the agent to the authority of one link.** A per-link admission key on the owner-signed link entry, plus read material from the link blob only, sets the agent's authority equal to the link URL (section 3.2).
-- **The narrowest agent holds no scope key at all.** The claimant can seal its own personal blob, because it already reads through the link blob. The agent then only countersigns the admission. A TEE would guard only the cap counter and the spent claims. This makes a design with no TEE plausible for read conversion (section 3.3).
+- **The narrowest agent holds no scope key at all.** The claimant can seal its own personal blob, because it already reads through the link blob. The agent then only countersigns the admission. A TEE would guard only the cap counter and the spent claims. This makes a design with no TEE plausible for read conversion (section 3.3). Write access ("Editor") waits for an owner device in every variant.
 - **Private directory: a TEE hides lookups, but it does not stop key substitution.** Query privacy is the one property that a TEE gives here and a plain server cannot. Integrity of the email-to-key mapping needs a proof of email control or a transparency log (section 2).
 - **Physical attacks are out of scope for Intel and AMD.** TEE.fail (2025) took a TDX attestation key with an interposer under $1,000. Battering RAM (2025) broke SEV-SNP attestation with a $50 interposer. The operator's data center is in the trust base on every platform.
 - **Phala lost its KMS root key in November 2026.** Phala states that "Migration does not revoke that copy." 2,169 apps depended on that key.
-- **In a browser, the operator also serves the code that verifies the attestation.** Signal pins its enclave measurement in native client releases. A web client that the operator serves gives the operator a way around the pin (section 6).
+- **In a browser, the operator also serves the code that verifies the attestation.** Signal pins its enclave measurement in native client releases. A web client that the operator serves can skip the pin, because the operator controls that code (section 6).
 - **The "no TEE" ruling (cipher-box-next#24 D4) does not rule on sharing.** Its D6 lesson does apply: an agent that needs enrollment must get it structurally, or it decays at the first rotation (section 7).
 
 ## 1. The gap that a TEE could fill
@@ -20,8 +20,8 @@ Sources: `CONTEXT.md`, ADRs 0023, 0024, 0032 and 0083, `blueprint/core.md`, `blu
 The map puts a TEE only on a gap that a design with no TEE leaves open. So this section first states what waits for an owner device today.
 
 - **A link holder reads at once.** The link holder reads the scope through the link's grant blob, with no owner device online (ADR 0024 D1). Read access is therefore not the gap.
-- **The personal row waits.** Conversion mints the claimant's personal row on an owner tick, or when the owner opens the share dialog (ADR 0023 D4). Until then, the claimant is a link holder: the owner cannot revoke the claimant alone, and the people list does not show the claimant by name.
-- **Write access waits.** A write-link holder reads through the link blob and cannot write. The owner engine mints the write material at conversion (ADR 0024 D4).
+- **The personal row waits.** Conversion mints the claimant's personal row on an owner tick, or when the owner opens the share dialog (ADR 0023 D4). Until then, the claimant is a link holder: the owner cannot revoke the claimant alone, and the people list does not show the claimant by name. The link holder's read also stops at the link's deadline, and an owner sweep then cuts the link (`CONTEXT.md` "Deadline", ADR 0025 D2). So when no owner device returns before the deadline, the claimant loses read access and the claim never converts.
+- **Write access waits.** A write-link holder reads through the link blob and cannot write. The owner engine mints the write material at conversion (ADR 0024 D4). The map's destination includes "Editor" for a recipient with no account. That recipient arrives through a link, so the Editor case waits for an owner device.
 - **An email share to a person with an account needs a key.** The owner device can seal a grant blob at once when it has the recipient's encryption subkey. The gap is the email-to-key lookup, not a conversion. Today no directory exists (cipher-box-next#34 D6).
 - **An email share to a person with no account waits for a key.** The map sends the invite link out-of-band for this case (#2556, "Recipient with no account"). So this case reduces to the link case above.
 
@@ -86,7 +86,7 @@ Yes, with a wire change at the `crates/core` level. Each item below is a decisio
 4. **No write-plane key.** The agent publishes new personal blobs to a side record that its admission key owns, not to the scope root. The owner's next tick folds those rows into the scope root. A side record is a new IPNS name and a new KDF edge.
 5. **Read conversion only.** A write upgrade needs the write scope seed, which is full write authority on the scope. The write upgrade stays on an owner device.
 
-With items 1 to 5, a leak of the agent's keys equals a leak of the link URL plus the right to admit people up to the cap until the deadline. The recovery is the one that exists today: the owner sweep cuts the link (ADR 0025), and the cut re-seeds the scope.
+With items 1 to 5, a leak of the agent's keys equals a leak of the link URL plus the right to admit people up to the cap until the deadline. The recovery is the one that exists today: the owner sweep cuts the link (ADR 0025), and the cut is a rotation that re-seeds the scope (ADR 0025 D2, D4). A holder of the old seed still reads every epoch up to the cut through the history links, so the cut protects only later content.
 
 ### 3.3 A narrower variant that needs no scope key in the agent
 
@@ -94,6 +94,7 @@ The claim is already signed by the link's ephemeral identity key, which derives 
 
 In this variant the agent holds **no scope key**. A party that steals the admission key can admit only an identity that also holds the URL, because the row must carry the claim, and the gate checks its ephemeral-key signature against the link entry. So the TEE then guards only the admission state (the cap counter and the spent claims) against a host that rolls the state back.
 
+What the countersign changes: the claimant gets a personal row before an owner device returns, so its read access survives the link deadline and the sweep cut. Without the countersign, the claimant reads only until the deadline.
 This raises a question for the options brief (open question 2): if a server can enforce the cap well enough, does read conversion need a TEE at all? A host that rolls the state back can admit more URL holders than the cap, but no person without the URL.
 
 ### 3.4 Proxy re-encryption does not fill the gap
@@ -168,7 +169,7 @@ What this means for CipherBox:
 
 - **The operator's data center is in the trust base on every platform.** A cloud employee, a data-center technician or a court order can reach the memory bus. For a directory, a break leaks queries. For a conversion agent that holds scope keys, a break leaks content keys. This is the main reason to keep scope keys out of any agent (section 3.3).
 - **A forged quote defeats the browser check.** TEE.fail and WireTap forge quotes that verify. A browser then sends its secret to a machine with no TEE. No client-side check detects this.
-- **Nitro is the outlier.** It has no published break, but its whole claim rests on AWS, and no outside party can test it in the same way.
+- **Nitro is the outlier.** It has no published break, but all of its protection depends on AWS, and no outside party can test it in the same way.
 
 ## 6. Browser verification in this repo
 
@@ -190,17 +191,17 @@ Three parts of the thread still apply:
 
 ## 8. Verdict
 
-- **Do not put a TEE on the conversion path.** With today's formats, an agent holds the whole account. With the wire change of section 3.2, it holds one link's authority. With the variant of section 3.3, it holds no scope key, and the TEE then guards only a counter. At that point the TEE buys little, and the options brief should first test the same delegated admission with no TEE. Write upgrades stay on an owner device in every variant.
+- **Do not put a TEE on the conversion path.** With today's formats, an agent holds the whole account. With the wire change of section 3.2, it holds one link's authority. With the variant of section 3.3, it holds no scope key, and the TEE then guards only a counter. At that point the TEE adds little value, and the options brief should first test the same delegated admission with no TEE. Write upgrades stay on an owner device in every variant, so the "Editor" case of the destination stays unmet while the owner is offline.
 - **A TEE has one real use: a private email directory.** Query privacy is a property that a plain server cannot give. If the brief keeps an email lookup and requires that the operator cannot see lookups, a CDSI-shaped enclave is the reference design. It does not solve mapping integrity, which needs a proof of email control or a transparency log in any design.
 - **If a TEE stays, it holds no key that opens content.** Every hardware platform excludes physical attacks, and TEE.fail and Battering RAM show that the attacks are cheap. A directory break leaks queries. A content-key break leaks files.
 - **Platform order, if one is needed.** Nitro has the simplest browser check and no published break, but it trusts AWS alone. SEV-SNP is the most practical vendor-rooted choice for a browser, because KDS allows cross-origin fetches. TDX quotes are forgeable after TEE.fail by anyone with physical access, and Intel issued no fix. Phala adds its own KMS to the trust base, and that KMS lost its root key in November 2026. cipher-box-next#24 D4 already dropped the Phala dependency once.
-- **The web client weakens every option.** The operator serves the verifier. Only a release transparency log, or verification in the desktop app, closes that loop.
+- **The web client weakens every option.** The operator serves the verifier. Only a release transparency log, or verification in the desktop app, removes this gap.
 
 ## 9. Open questions for the options brief
 
 1. **Security rule 3.** The map treats rule 3 as closed: the server never sees a plaintext or unencrypted key. Does a key inside an operator-run enclave count as "the server sees a key"? This research does not rule on it. Section 3.3 avoids the question for conversion; any design that puts a scope seed in an enclave needs the owner's ruling first.
-2. **Delegated admission with no TEE.** Is it an accepted residual that a host that rolls back the admission state can admit more URL holders than the cap? If yes, read conversion needs no TEE (section 3.3).
-3. **Write upgrade while the owner is offline.** Is it acceptable that a write upgrade waits for an owner device, while read access is at once?
+2. **Delegated admission with no TEE.** Is it an accepted residual that a host that rolls back the admission state can admit more URL holders than the cap? If yes, read conversion needs no TEE (section 3.3). A competing fix with no wire change: a longer link deadline, so that the link holder reads until an owner device returns. Its cost is a bearer link that stays live for longer.
+3. **Write upgrade while the owner is offline.** Is it acceptable that a write upgrade waits for an owner device, while read access is at once? If not, the "Editor" case of the destination needs write material outside an owner device, which is full write authority on the scope.
 4. **Query privacy as a requirement.** Must the operator be blind to email lookups, or is an operator that sees lookups, but never keys, acceptable? Only the first needs a TEE.
 5. **Mapping integrity.** Which proof binds an email to a key: a login-provider token checked in the client, in an enclave, or a key transparency log? This decides how F-6 is closed for a directory.
 6. **Enumeration.** What rate limit and what padding apply to an email lookup, and does a reset on restart matter?
