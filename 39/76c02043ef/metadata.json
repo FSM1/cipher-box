@@ -1,0 +1,33 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "3976c02043ef",
+  "strategy": "manual-commit",
+  "branch": "prototype/share-dialog-drive-style",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "apps/web/package.json",
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/sharing/prototype/PrototypeSwitcher.tsx",
+    "apps/web/src/components/sharing/prototype/VariantA.css",
+    "apps/web/src/components/sharing/prototype/VariantB.css",
+    "apps/web/src/components/sharing/prototype/VariantC.css",
+    "apps/web/src/components/sharing/prototype/mockShare.ts",
+    "apps/web/src/routes/prototype/ShareDialogPrototypePage.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/39/76c02043ef/0/metadata.json",
+      "transcript": "/39/76c02043ef/0/full.jsonl",
+      "compact_transcript": "/39/76c02043ef/0/transcript.jsonl",
+      "content_hash": "/39/76c02043ef/0/content_hash.txt",
+      "prompt": "/39/76c02043ef/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 129907,
+    "cache_read_tokens": 4656125,
+    "output_tokens": 31585,
+    "api_call_count": 37
+  }
+}

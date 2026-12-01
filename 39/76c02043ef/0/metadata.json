@@ -1,0 +1,123 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "3976c02043ef",
+  "session_id": "2b975211-f480-431b-b733-962b7d996119",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-01T20:35:59.871555Z",
+  "branch": "prototype/share-dialog-drive-style",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "apps/web/package.json",
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/sharing/prototype/PrototypeSwitcher.tsx",
+    "apps/web/src/components/sharing/prototype/VariantA.css",
+    "apps/web/src/components/sharing/prototype/VariantB.css",
+    "apps/web/src/components/sharing/prototype/VariantC.css",
+    "apps/web/src/components/sharing/prototype/mockShare.ts",
+    "apps/web/src/routes/prototype/ShareDialogPrototypePage.tsx"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "10b28ca63301",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 129907,
+    "cache_read_tokens": 4656125,
+    "output_tokens": 31585,
+    "api_call_count": 37
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-wayfinder-2026-12-01T20:24:26.587061Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "wayfinder"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "20bf1cdf9e1b",
+      "timestamp": "2026-12-01T20:24:26.587061Z",
+      "native": {
+        "command": "/wayfinder"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/wayfinder",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_013mfCmKfKZX8YXZbrEw9mEq",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "prototype"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "10b28ca63301",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 72,
+        "end": 73,
+        "entry_ids": [
+          "b0cc6b1c-cabf-4c65-8748-3fca3597cffa"
+        ],
+        "tool_use_id": "toolu_013mfCmKfKZX8YXZbrEw9mEq"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_013mfCmKfKZX8YXZbrEw9mEq"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: prototype",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "initial_attribution": {
+    "calculated_at": "2026-12-01T20:35:51.966737Z",
+    "agent_lines": 755,
+    "agent_removed": 1,
+    "human_added": 1615,
+    "human_modified": 6,
+    "human_removed": 0,
+    "total_committed": 2370,
+    "total_lines_changed": 2377,
+    "agent_percentage": 31.804795961295753,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 559,
+      "user_lines_removed": 1,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".husky/_/commit-msg": 5,
+        ".husky/_/post-commit": 5,
+        ".husky/_/post-rewrite": 10,
+        ".husky/_/pre-push": 5,
+        ".husky/_/prepare-commit-msg": 5,
+        "apps/web/src/components/sharing/prototype/PrototypeSwitcher.tsx": 110,
+        "apps/web/src/components/sharing/prototype/VariantA.tsx": 13,
+        "apps/web/src/components/sharing/prototype/VariantB.tsx": 13,
+        "apps/web/src/components/sharing/prototype/VariantC.tsx": 13,
+        "apps/web/src/components/sharing/prototype/mockShare.ts": 261,
+        "apps/web/src/routes/prototype/ShareDialogPrototypePage.tsx": 119
+      },
+      "user_removed_per_file": {
+        ".husky/_/post-rewrite": 1
+      }
+    }
+  ]
+}
