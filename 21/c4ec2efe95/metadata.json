@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "21c4ec2efe95",
+  "strategy": "manual-commit",
+  "branch": "chore/release-bot-client-id",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/release-please.yml",
+    ".github/workflows/tag-staging.yml",
+    "blueprint/deploy.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/21/c4ec2efe95/0/metadata.json",
+      "transcript": "/21/c4ec2efe95/0/full.jsonl",
+      "compact_transcript": "/21/c4ec2efe95/0/transcript.jsonl",
+      "content_hash": "/21/c4ec2efe95/0/content_hash.txt",
+      "prompt": "/21/c4ec2efe95/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 82574,
+    "cache_read_tokens": 1902393,
+    "output_tokens": 9578,
+    "api_call_count": 20
+  }
+}

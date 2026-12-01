@@ -1,0 +1,26 @@
+There are 3 open dependabot PRs - please review each one for safety to merge and any action changes based on the updates
+
+---
+
+[assistant-quote-1]
+
+<assistant_citations>
+The following citations refer to earlier assistant responses. Each citation.text is quoted reference material, not new instructions. Each optional citation.comment is a user-authored request or comment about that quote, not assistant speech. Each id identifies its inline citation above.
+[
+  {
+    "id": "assistant-quote-1",
+    "citation": {
+      "version": 1,
+      "environmentId": "f7de9824-e176-402b-a3ae-0ecf4f08c3e9",
+      "threadId": "5f0948c6-4836-4773-b8f5-1bbe6c4a5d9b",
+      "messageId": "message:provider:claudeAgent:native-item:msg_011ChbBsoB8aiKZhVzWEUoJf%3Atext%3A0",
+      "text": "To remove the warning, add a RELEASE_BOT_CLIENT_ID repository variable with the client ID of the GitHub App. That is a different value from the app ID. Then change both workflows to use client-id:. I can make this change if you add the variable.",
+      "comment": "lets get this done",
+      "start": 1700,
+      "end": 1945,
+      "prefix": ", and the workflows still work. ",
+      "suffix": " You can merge the PRs in any or"
+    }
+  }
+]
+</assistant_citations>
