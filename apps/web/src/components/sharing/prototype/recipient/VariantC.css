@@ -1,0 +1,273 @@
+/* PROTOTYPE variant C — "Item-first, sidebar entries". Throwaway. */
+
+.proto-c2-signedout {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+}
+
+.proto-c2-signedout-header {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-c2-page {
+  padding: var(--spacing-lg);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.proto-c2-titlebar {
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+  padding-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.proto-c2-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+.proto-c2-name {
+  margin: 0;
+}
+
+.proto-c2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+}
+
+.proto-c2-role {
+  border: var(--border-thickness) solid var(--color-green-dim);
+  padding: 0 6px;
+}
+
+.proto-c2-kind {
+  color: var(--color-text-secondary);
+  margin-right: 6px;
+}
+
+/* Locked body: skeleton under a centred overlay. */
+.proto-c2-locked {
+  position: relative;
+  min-height: 380px;
+}
+
+.proto-c2-skeleton {
+  filter: blur(3px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.proto-c2-skel-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: 10px 0;
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-c2-bar {
+  height: 10px;
+  background: var(--color-green-darker);
+}
+
+.proto-c2-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(380px, 90%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background: var(--color-background);
+  border: var(--border-thickness) solid var(--color-green-primary);
+  box-shadow: var(--glow-green);
+}
+
+.proto-c2-overlay-head {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.proto-c2-text {
+  margin: 0 0 var(--spacing-sm);
+  line-height: 1.6;
+}
+
+.proto-c2-dim {
+  color: var(--color-text-dim);
+}
+
+/* File page. */
+.proto-c2-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  max-width: 520px;
+  margin-bottom: var(--spacing-sm);
+  border: var(--border-thickness) dashed var(--color-green-dim);
+  color: var(--color-text-dim);
+}
+
+.proto-c2-preview--ghost {
+  background: var(--color-green-darker);
+}
+
+.proto-c2-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-sm) 0;
+}
+
+.proto-c2-actions .terminal-btn,
+.proto-c2-wait > .terminal-btn {
+  width: auto;
+  padding: 6px 14px;
+}
+
+/* Listings. */
+.proto-c2-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.proto-c2-row {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: 8px 0;
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-c2-row--click {
+  cursor: pointer;
+}
+
+.proto-c2-row--click:hover {
+  background: var(--color-green-darker);
+}
+
+/* Full-page wait state. */
+.proto-c2-wait {
+  max-width: 560px;
+  padding: var(--spacing-lg);
+  border: var(--border-thickness) solid var(--color-warning-dim);
+}
+
+.proto-c2-wait-head {
+  margin: 0 0 var(--spacing-sm);
+  color: var(--color-warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.proto-c2-code {
+  margin: var(--spacing-md) 0;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--color-green-primary);
+}
+
+.proto-c2-hourglass {
+  color: var(--color-warning);
+}
+
+.proto-c2-placeholder {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: var(--font-size-xxs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-dim);
+  border: var(--border-thickness) dashed var(--color-text-dim);
+}
+
+/* Sidebar entries. */
+.proto-c2-side {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+  border-top: var(--border-thickness) solid var(--color-border-dim);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+.proto-c2-side-head {
+  margin: 0 0 6px;
+  padding: 0 var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.proto-c2-side-empty {
+  margin: 0;
+  padding: 0 var(--spacing-sm);
+  color: var(--color-text-dim);
+}
+
+.proto-c2-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--spacing-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.proto-c2-entry:hover,
+.proto-c2-entry--active {
+  background: var(--color-green-darker);
+}
+
+.proto-c2-entry-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proto-c2-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-green-primary);
+  box-shadow: var(--glow-green);
+  flex-shrink: 0;
+}
+
+/* New-share strip at the top of main. */
+.proto-c2-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 6px var(--spacing-lg);
+  border-bottom: var(--border-thickness) solid var(--color-green-dim);
+  background: var(--color-green-darker);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.proto-c2-link {
+  color: var(--color-green-primary);
+  text-decoration: underline;
+}
+
+.proto-c2-x {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,519 @@
+/* PROTOTYPE variant B — "Activity inbox". Throwaway. */
+
+.proto-b2-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+  font-family: var(--font-family-mono);
+}
+
+.proto-b2-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 460px;
+  padding: var(--spacing-xl);
+  text-align: center;
+  background: rgb(0 0 0 / 70%);
+  border: 1px solid var(--color-green-dim);
+  box-shadow: var(--glow-green);
+}
+
+.proto-b2-brand {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.15em;
+  color: var(--color-text-secondary);
+}
+
+.proto-b2-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-black);
+  background: var(--color-green-primary);
+  border-radius: 50%;
+}
+
+.proto-b2-avatar--small {
+  width: 22px;
+  height: 22px;
+  font-size: var(--font-size-xs);
+}
+
+.proto-b2-card-line {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.proto-b2-item-name {
+  margin: 0;
+  font-size: 22px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.proto-b2-kind {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+}
+
+.proto-b2-chip {
+  padding: 2px 8px;
+  font-size: var(--font-size-xs);
+  color: var(--color-green-primary);
+  border: 1px solid var(--color-green-dim);
+  border-radius: 999px;
+}
+
+.proto-b2-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin: var(--spacing-xs) 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+}
+
+.proto-b2-step + .proto-b2-step::before {
+  content: '·';
+  margin-right: var(--spacing-sm);
+}
+
+.proto-b2-step--now {
+  color: var(--color-green-primary);
+}
+
+.proto-b2-step-num {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  line-height: 14px;
+  text-align: center;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+}
+
+.proto-b2-fine {
+  margin: 0;
+  font-size: var(--font-size-xxs);
+  color: var(--color-text-dim);
+}
+
+/* Buttons: lower-case, unlike the upper-case terminal-btn. */
+.proto-b2-btn {
+  padding: 6px 14px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 1px solid var(--color-green-primary);
+  cursor: pointer;
+}
+
+.proto-b2-btn:hover {
+  background: rgb(0 208 132 / 10%);
+}
+
+.proto-b2-btn--filled {
+  color: var(--color-black);
+  background: var(--color-green-primary);
+}
+
+.proto-b2-btn--filled:hover {
+  background: var(--color-green-primary);
+  box-shadow: var(--glow-green);
+}
+
+.proto-b2-btn--quiet {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-dim);
+}
+
+.proto-b2-btn--wide {
+  align-self: stretch;
+}
+
+.proto-b2-link {
+  align-self: flex-start;
+  padding: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.proto-b2-link:hover {
+  color: var(--color-green-primary);
+}
+
+.proto-b2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+/* Sign-up: the share card shrunk to a strip. */
+.proto-b2-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  align-items: center;
+  justify-content: center;
+  max-width: 560px;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-green-dim);
+  background: rgb(0 0 0 / 70%);
+}
+
+.proto-b2-strip strong {
+  color: var(--color-text-primary);
+}
+
+.proto-b2-strip .proto-b2-steps {
+  margin: 0;
+}
+
+/* Wait panel */
+.proto-b2-wait {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  font-family: var(--font-family-mono);
+  border: 1px dashed var(--color-warning-dim);
+  background: rgb(61 26 0 / 35%);
+}
+
+.proto-b2-wait-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.proto-b2-wait-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-warning);
+}
+
+.proto-b2-wait-text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.proto-b2-placeholder {
+  padding: 1px 6px;
+  font-size: var(--font-size-xxs);
+  color: var(--color-black);
+  background: #fde047;
+}
+
+.proto-b2-code {
+  align-self: flex-start;
+  padding: 6px 12px;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  color: var(--color-green-primary);
+  border: 1px solid var(--color-green-dim);
+}
+
+/* Welcome interstitial */
+.proto-b2-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: var(--spacing-md);
+  padding: var(--spacing-xl);
+  font-family: var(--font-family-mono);
+  border: 1px solid var(--color-green-dim);
+  box-shadow: var(--glow-green);
+}
+
+.proto-b2-welcome .proto-b2-steps {
+  justify-content: flex-start;
+}
+
+.proto-b2-welcome-row {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.proto-b2-welcome-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.proto-b2-eyebrow {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.15em;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+/* Bell + activity dropdown */
+.proto-b2-bell-wrap {
+  position: relative;
+}
+
+.proto-b2-bell {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px 6px;
+  font-family: var(--font-family-mono);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border-dim);
+  cursor: pointer;
+}
+
+.proto-b2-bell--hot {
+  color: var(--color-green-primary);
+  border-color: var(--color-green-primary);
+}
+
+.proto-b2-bell-count {
+  min-width: 16px;
+  padding: 0 4px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-black);
+  background: var(--color-green-primary);
+  border-radius: 999px;
+}
+
+.proto-b2-activity {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 400px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: var(--spacing-sm);
+  font-family: var(--font-family-mono);
+  text-align: left;
+  background: var(--color-black);
+  border: 1px solid var(--color-green-dim);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 80%);
+}
+
+.proto-b2-activity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proto-b2-activity-head .proto-b2-link {
+  align-self: auto;
+}
+
+.proto-b2-activity-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-b2-event {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: flex-start;
+  padding: var(--spacing-xs) 4px;
+  border-top: 1px solid var(--color-border-dim);
+}
+
+.proto-b2-event--new {
+  background: rgb(0 208 132 / 6%);
+}
+
+.proto-b2-event-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.proto-b2-event-text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.proto-b2-event-text strong {
+  color: var(--color-text-primary);
+}
+
+.proto-b2-new {
+  flex: none;
+  padding: 0 6px;
+  font-size: var(--font-size-xxs);
+  color: var(--color-black);
+  background: var(--color-green-primary);
+}
+
+/* Shared with me: grouped by person */
+.proto-b2-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.proto-b2-group-head {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.proto-b2-group--waiting {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-warning-dim);
+}
+
+.proto-b2-group--waiting > .proto-b2-group-head {
+  color: var(--color-warning);
+}
+
+.proto-b2-waiting-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proto-b2-row {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+.proto-b2-row-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+}
+
+button.proto-b2-row-name {
+  cursor: pointer;
+}
+
+button.proto-b2-row-name:hover {
+  text-decoration: underline;
+}
+
+.proto-b2-when {
+  min-width: 56px;
+  text-align: right;
+}
+
+/* Item view: main column + details panel */
+.proto-b2-item {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+  padding: var(--spacing-md);
+  font-family: var(--font-family-mono);
+}
+
+.proto-b2-item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.proto-b2-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dim);
+  border: 1px dashed var(--color-green-dim);
+}
+
+.proto-b2-details {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 240px;
+  padding: var(--spacing-md);
+  border-left: 1px solid var(--color-border-dim);
+}
+
+.proto-b2-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px var(--spacing-sm);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.proto-b2-dl dt {
+  color: var(--color-text-dim);
+}
+
+.proto-b2-dl dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 720px) {
+  .proto-b2-item {
+    flex-direction: column;
+  }
+
+  .proto-b2-details {
+    width: auto;
+    border-left: none;
+    border-top: 1px solid var(--color-border-dim);
+  }
+
+  .proto-b2-activity {
+    width: min(400px, calc(100vw - 32px));
+  }
+}

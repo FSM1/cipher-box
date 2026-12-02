@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "tsc -b && vitest run",
-    "prototype:share": "pnpm build:wasm && tsc -b && vite --open /prototype/share-dialog"
+    "prototype:share": "pnpm build:wasm && tsc -b && vite --open /prototype/share-dialog",
+    "prototype:recipient": "pnpm build:wasm && tsc -b && vite --open /prototype/recipient-path"
   },
   "dependencies": {
     "@cipherbox/auth-ui": "workspace:*",

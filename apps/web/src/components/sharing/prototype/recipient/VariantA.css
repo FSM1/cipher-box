@@ -1,0 +1,212 @@
+/* PROTOTYPE recipient variant A — "List, like Drive". Sub-prefix `proto-a-rp-`
+   keeps clear of the share-dialog prototype's global `proto-a-*` classes. */
+
+.proto-a-rp-wide {
+  max-width: 960px;
+}
+
+.proto-a-rp-text {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proto-a-rp-dim {
+  color: var(--color-text-secondary);
+}
+
+.proto-a-rp-kind {
+  font-weight: var(--font-weight-semibold);
+}
+
+.proto-a-rp-link {
+  align-self: center;
+  padding: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.proto-a-rp-link:hover {
+  color: var(--color-text-primary);
+}
+
+.proto-a-rp-invite-card {
+  padding: var(--spacing-sm);
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-rp-placeholder {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: var(--font-size-xxs);
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: #fde047;
+}
+
+/* Sidebar count badge on "Shared with me". */
+.proto-a-rp-badge {
+  min-width: 16px;
+  margin-left: auto;
+  padding: 0 5px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 16px;
+  color: var(--color-black);
+  text-align: center;
+  background-color: var(--color-green-primary);
+  border-radius: 8px;
+}
+
+.proto-a-rp-table {
+  width: 100%;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  border-collapse: collapse;
+  border: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-rp-table th {
+  padding: 6px var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+  text-align: left;
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-rp-table td {
+  padding: 8px var(--spacing-xs);
+  vertical-align: top;
+  border-bottom: var(--border-thickness) solid var(--color-border-dim);
+}
+
+.proto-a-rp-row--open {
+  cursor: pointer;
+}
+
+.proto-a-rp-row--open:hover,
+.proto-a-rp-row--open:focus-visible {
+  outline: none;
+  background-color: var(--color-green-darker);
+}
+
+.proto-a-rp-row--waiting td {
+  opacity: 0.55;
+}
+
+.proto-a-rp-row--waiting td:last-child {
+  opacity: 1;
+}
+
+.proto-a-rp-row--new td {
+  font-weight: var(--font-weight-bold);
+}
+
+.proto-a-rp-dot {
+  display: inline-block;
+  width: 12px;
+  font-size: 8px;
+  color: var(--color-green-primary);
+  vertical-align: middle;
+}
+
+.proto-a-rp-email {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+}
+
+.proto-a-rp-expand {
+  padding: 0 6px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-warning);
+  cursor: pointer;
+  background: none;
+  border: var(--border-thickness) solid var(--color-warning-dim);
+}
+
+.proto-a-rp-detail td {
+  background-color: var(--color-warning-bg);
+}
+
+.proto-a-rp-wait {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.proto-a-rp-code {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.15em;
+  color: var(--color-warning);
+}
+
+.proto-a-rp-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.proto-a-rp-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  border: var(--border-thickness) solid var(--color-green-primary);
+  background-color: var(--color-green-darker);
+}
+
+.proto-a-rp-x {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.proto-a-rp-crumbs {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  font-size: var(--font-size-md);
+}
+
+.proto-a-rp-crumbs .proto-a-rp-link {
+  font-size: var(--font-size-md);
+}
+
+.proto-a-rp-file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.proto-a-rp-filehead {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-md);
+}
+
+.proto-a-rp-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  color: var(--color-text-dim);
+  border: var(--border-thickness) dashed var(--color-border-dim);
+}
