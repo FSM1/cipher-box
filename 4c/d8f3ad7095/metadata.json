@@ -1,0 +1,33 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "4cd8f3ad7095",
+  "strategy": "manual-commit",
+  "branch": "prototype/recipient-path",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "apps/web/package.json",
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/sharing/prototype/recipient/MockShell.tsx",
+    "apps/web/src/components/sharing/prototype/recipient/VariantA.css",
+    "apps/web/src/components/sharing/prototype/recipient/VariantB.css",
+    "apps/web/src/components/sharing/prototype/recipient/VariantC.css",
+    "apps/web/src/components/sharing/prototype/recipient/mockRecipient.ts",
+    "apps/web/src/routes/prototype/RecipientPathPrototypePage.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/4c/d8f3ad7095/0/metadata.json",
+      "transcript": "/4c/d8f3ad7095/0/full.jsonl",
+      "compact_transcript": "/4c/d8f3ad7095/0/transcript.jsonl",
+      "content_hash": "/4c/d8f3ad7095/0/content_hash.txt",
+      "prompt": "/4c/d8f3ad7095/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 122912,
+    "cache_read_tokens": 3246928,
+    "output_tokens": 25124,
+    "api_call_count": 26
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "4cd8f3ad7095",
+  "session_id": "f88815e0-152c-49ae-ab58-401ba5977276",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-02T12:24:10.456885Z",
+  "branch": "prototype/recipient-path",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "apps/web/package.json",
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/sharing/prototype/recipient/MockShell.tsx",
+    "apps/web/src/components/sharing/prototype/recipient/VariantA.css",
+    "apps/web/src/components/sharing/prototype/recipient/VariantB.css",
+    "apps/web/src/components/sharing/prototype/recipient/VariantC.css",
+    "apps/web/src/components/sharing/prototype/recipient/mockRecipient.ts",
+    "apps/web/src/routes/prototype/RecipientPathPrototypePage.tsx"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "a4638a684e7a",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 122912,
+    "cache_read_tokens": 3246928,
+    "output_tokens": 25124,
+    "api_call_count": 26
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-wayfinder-2026-12-02T12:11:42.07306Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "wayfinder"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "a4638a684e7a",
+      "timestamp": "2026-12-02T12:11:42.07306Z",
+      "native": {
+        "command": "/wayfinder"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/wayfinder",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01DHnyuf1Lkh3utr2kChJREg",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "prototype"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "a4638a684e7a",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 71,
+        "end": 72,
+        "entry_ids": [
+          "a0b2d202-09c0-4eb2-8e87-db6a6033e622"
+        ],
+        "tool_use_id": "toolu_01DHnyuf1Lkh3utr2kChJREg"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01DHnyuf1Lkh3utr2kChJREg"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: prototype",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "summary": {
+    "intent": "Work frontier ticket 2562 from a map issue: build a UI prototype of the recipient-side path for CipherBox sharing, with three design variants (A/B/C) that can be compared in a browser.",
+    "outcome": "Built mock state, a mock shell and a prototype route, had sub-agents build three variants, and checked them with typecheck, lint and browser screenshots. Fixed the copy-code wiring and the SIMULATE panel position, then committed and pushed the prototype branch.",
+    "learnings": {
+      "repo": [
+        "Sharing prototypes live under apps/web/src/components/sharing/prototype/<area>/ and are exposed through routes in apps/web/src/routes/prototype/ plus a script in apps/web/package.json.",
+        "Each prototype uses a shared mock state file (mockRecipient.ts) and a MockShell.tsx that imitates the app shell, with per-variant CSS files (VariantA/B/C.css).",
+        "The route for the prototype is wired in App.tsx."
+      ],
+      "code": [],
+      "workflow": [
+        "Writing the shared mock state, shell and page first, and stubbing the variant files so typecheck passes, lets sub-agents build the variants in parallel against a fixed contract.",
+        "A written brief file in the scratchpad (recipient-brief.md) gave the three variant sub-agents shared instructions.",
+        "A browser-check sub-agent with screenshots caught layout problems, such as the SIMULATE panel position and the copy button, that typecheck and lint did not."
+      ]
+    },
+    "friction": null,
+    "open_items": null
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-02T12:24:02.43969Z",
+    "agent_lines": 1526,
+    "agent_removed": 1,
+    "human_added": 1358,
+    "human_modified": 2,
+    "human_removed": 0,
+    "total_committed": 2886,
+    "total_lines_changed": 2887,
+    "agent_percentage": 52.89227571873918,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
