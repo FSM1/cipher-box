@@ -371,7 +371,8 @@ function ItemPage({
           ← Shared with me
         </button>
         <h2 className="route-heading">
-          <span className="proto-b2-kind">{kindTag(share)}</span> {share.itemName}
+          <span className="proto-b2-kind">{kindTag(share)}</span>{' '}
+          <span className="proto-b2-as-typed">{share.itemName}</span>
         </h2>
         {share.status === 'waiting' ? (
           <WaitPanel share={share} safetyCode={state.safetyCode} dispatch={dispatch} />

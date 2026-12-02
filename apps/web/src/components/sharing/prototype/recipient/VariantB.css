@@ -517,3 +517,8 @@ button.proto-b2-row-name:hover {
     width: min(400px, calc(100vw - 32px));
   }
 }
+
+/* A file name shows as the owner typed it. */
+.proto-b2-as-typed {
+  text-transform: none;
+}

@@ -271,3 +271,8 @@
   font-family: inherit;
   cursor: pointer;
 }
+
+/* A file name shows as the owner typed it. */
+.route-heading.proto-c2-name {
+  text-transform: none;
+}
