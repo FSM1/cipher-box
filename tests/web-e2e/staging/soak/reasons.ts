@@ -46,7 +46,7 @@ export const SOAK_REASONS = {
   },
   'republish-missed': {
     kind: 'failure',
-    meaning: 'a name past 60 days was not republished at the next sequence',
+    meaning: 'a name past 60 days was not renewed above the ledger sequence',
   },
   'purge-missed': {
     kind: 'failure',

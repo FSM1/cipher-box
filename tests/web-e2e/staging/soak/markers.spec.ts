@@ -18,7 +18,6 @@ import {
   binnedMarkers,
   byDate,
   dropBinned,
-  freshValidity,
   inPool,
   markerBytes,
   markerFile,
@@ -27,6 +26,7 @@ import {
   purgeDue,
   purgeWaiting,
   rebinMarkers,
+  renewedSince,
   republishDue,
   sequencesLine,
   strandedBinned,
@@ -149,14 +149,12 @@ test('the owner markers open byte for byte and hold their sequences', async ({ o
 
   if (oldest !== undefined && republishDue(oldest, today)) {
     await check('oldest marker republished', 'republish-missed', async () => {
-      const next = BigInt(oldest.sequence) + 1n;
-      const renewed = (r: IpnsRecordReading) =>
-        r.sequence >= next && freshValidity(r.validUntil, Date.now());
+      const renewed = (r: IpnsRecordReading) => renewedSince(oldest, r, Date.now());
       const reading = await resolveUntil(oldest.ipnsName, renewed, RENEWAL_MS);
-      if (reading.sequence !== next || !freshValidity(reading.validUntil, Date.now())) {
+      if (!renewed(reading)) {
         throw new SoakFailure(
           'republish-missed',
-          `the marker of ${oldest.date} resolved at ${reading.sequence}, valid to ${reading.validity}; expected ${next}`
+          `the marker of ${oldest.date} resolved at ${reading.sequence}, valid to ${reading.validity}; expected at least ${oldest.sequence + 1}`
         );
       }
       await fact(

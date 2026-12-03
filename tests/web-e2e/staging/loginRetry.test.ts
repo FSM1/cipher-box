@@ -40,6 +40,14 @@ describe('devnetFault', () => {
       'undefined Unable to assign key, jsonrpc: code: -32603, message: Internal error, data: Unable to broadcast: Could not broadcast, ErrorCode: 3',
       'key-broadcast',
     ],
+    [
+      'undefined Error occurred while verifying params could not cast in castOrUnmarshal',
+      'params-cast',
+    ],
+    [
+      'undefined node results do not match at first lookup {}, {"code":-32602,"message":"Internal error","data":"Error occurred while getting node index"}',
+      'node-index',
+    ],
     ["Cannot read properties of undefined (reading 'ciphertext')", 'rss-envelope'],
     ['the login provider did not assign your key in time — please try again', 'key-timeout'],
     ['auth error: api transport error: seam error: signal timed out', 'api-timeout'],
@@ -55,6 +63,8 @@ describe('devnetFault', () => {
     'undefined Unable to assign key, jsonrpc: code: -32603, message: Internal error, data: invalid token',
     'jsonrpc: code: -32603, message: Internal error, data: Unable to broadcast: Could not broadcast',
     "Cannot read properties of undefined (reading 'sessionKey')",
+    'Error occurred while verifying params',
+    'node results do not match at first lookup {}',
   ])('fails at once on %s', (refusal) => {
     expect(devnetFault(refusal)).toBeNull();
   });

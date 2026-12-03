@@ -5,13 +5,14 @@
  * proven.
  */
 
+import type { IpnsRecordReading } from '@cipherbox/client';
 import { isUtcDay, type Ledger, type LedgerLine, type Marker } from './ledger';
 import { SoakFailure } from './reasons';
 
 /** The newest markers the owner vault keeps; the older ones go to the bin. */
 export const MARKER_CAP = 90;
 
-/** A marker older than this has passed its renewal point (EOL window 90, renewal at 30 left). */
+/** Past this age the first 90-day EOL has under 30 days left; the renewal walk renews at 60 left. */
 const REPUBLISH_AFTER_DAYS = 60;
 
 export const DAY_MS = 86_400_000;
@@ -58,6 +59,15 @@ export function republishDue(marker: Marker, today: string): boolean {
  */
 export function freshValidity(validUntil: bigint | null, nowMs: number): boolean {
   return validUntil !== null && validUntil > BigInt(nowMs + RENEW_THRESHOLD_MS);
+}
+
+/** Whether `marker` renewed once or more since its ledger line: a higher sequence, a fresh EOL. */
+export function renewedSince(
+  marker: Marker,
+  reading: Pick<IpnsRecordReading, 'sequence' | 'validUntil'>,
+  nowMs: number
+): boolean {
+  return reading.sequence > BigInt(marker.sequence) && freshValidity(reading.validUntil, nowMs);
 }
 
 /** The markers past the cap, oldest first. */
