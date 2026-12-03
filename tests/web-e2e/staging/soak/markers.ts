@@ -5,6 +5,7 @@
  * proven.
  */
 
+import type { IpnsRecordReading } from '@cipherbox/client';
 import { isUtcDay, type Ledger, type LedgerLine, type Marker } from './ledger';
 import { SoakFailure } from './reasons';
 
@@ -58,6 +59,15 @@ export function republishDue(marker: Marker, today: string): boolean {
  */
 export function freshValidity(validUntil: bigint | null, nowMs: number): boolean {
   return validUntil !== null && validUntil > BigInt(nowMs + RENEW_THRESHOLD_MS);
+}
+
+/** Whether `marker` renewed once or more since its ledger line: a higher sequence, a fresh EOL. */
+export function renewedSince(
+  marker: Marker,
+  reading: Pick<IpnsRecordReading, 'sequence' | 'validUntil'>,
+  nowMs: number
+): boolean {
+  return reading.sequence > BigInt(marker.sequence) && freshValidity(reading.validUntil, nowMs);
 }
 
 /** The markers past the cap, oldest first. */

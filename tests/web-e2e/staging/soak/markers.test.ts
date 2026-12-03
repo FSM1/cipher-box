@@ -26,6 +26,7 @@ import {
   purgeDue,
   purgeWaiting,
   rebinMarkers,
+  renewedSince,
   republishDue,
   sequencesLine,
   strandedBinned,
@@ -73,6 +74,18 @@ describe('a marker', () => {
     expect(freshValidity(BigInt(now + 30 * DAY_MS), now)).toBe(false);
     expect(freshValidity(BigInt(now + 30 * DAY_MS + 1), now)).toBe(true);
     expect(freshValidity(BigInt(now + 90 * DAY_MS), now)).toBe(true);
+  });
+
+  it('reads a marker as renewed at any sequence above its ledger line, with a fresh EOL', () => {
+    const now = Date.UTC(2026, 11, 3);
+    const fresh = BigInt(now + 89 * DAY_MS);
+    const old = marker('2026-10-02', 1);
+    expect(renewedSince(old, { sequence: 1n, validUntil: fresh }, now)).toBe(false);
+    expect(renewedSince(old, { sequence: 2n, validUntil: fresh }, now)).toBe(true);
+    expect(renewedSince(old, { sequence: 3n, validUntil: fresh }, now)).toBe(true);
+    expect(renewedSince(old, { sequence: 3n, validUntil: BigInt(now + 29 * DAY_MS) }, now)).toBe(
+      false
+    );
   });
 });
 
