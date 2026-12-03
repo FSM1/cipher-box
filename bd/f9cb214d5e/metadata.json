@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "bdf9cb214d5e",
+  "strategy": "manual-commit",
+  "branch": "chore/coderabbit-drop-unknown-key",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".coderabbit.yaml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/bd/f9cb214d5e/0/metadata.json",
+      "transcript": "/bd/f9cb214d5e/0/full.jsonl",
+      "compact_transcript": "/bd/f9cb214d5e/0/transcript.jsonl",
+      "content_hash": "/bd/f9cb214d5e/0/content_hash.txt",
+      "prompt": "/bd/f9cb214d5e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 19114,
+    "cache_read_tokens": 983924,
+    "output_tokens": 2998,
+    "api_call_count": 6
+  }
+}

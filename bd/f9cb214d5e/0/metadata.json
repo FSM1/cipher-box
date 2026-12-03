@@ -1,0 +1,78 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "bdf9cb214d5e",
+  "session_id": "363f21ff-2002-477e-b1da-a17bd757b6e2",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T11:34:54.339781Z",
+  "branch": "chore/coderabbit-drop-unknown-key",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".coderabbit.yaml"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "201283017056",
+  "checkpoint_transcript_start": 415,
+  "transcript_lines_at_start": 415,
+  "compact_transcript_start": 35,
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 19114,
+    "cache_read_tokens": 983924,
+    "output_tokens": 2998,
+    "api_call_count": 6
+  },
+  "session_metrics": {
+    "turn_count": 1
+  },
+  "summary": {
+    "intent": "Fix the CodeRabbit warning on PR #2569 that `.coderabbit.yaml` has an unrecognized key (`reviews.auto_review.max_files_to_review`), which the user suspected was breaking CodeRabbit.",
+    "outcome": "Confirmed `max_files_to_review` is not in the CodeRabbit schema. Removed it from `.coderabbit.yaml` on a new branch off main and opened a separate draft PR for the config fix.",
+    "learnings": {
+      "repo": [
+        "`.coderabbit.yaml` had `reviews.auto_review.max_files_to_review`, which is not in CodeRabbit's v2 schema. CodeRabbit ignores unrecognized keys and uses the rest of the config, so the key was harmless but noisy.",
+        "CodeRabbit config fixes go in a separate small PR from main, not in the feature PR (#2569)."
+      ],
+      "code": [
+        {
+          "path": ".coderabbit.yaml",
+          "finding": "`reviews.auto_review.max_files_to_review` is an invalid key. Removed it."
+        }
+      ],
+      "workflow": [
+        "CodeRabbit reports config problems in a 'Parsing warnings' note at the top of its PR comment. Invalid keys are ignored, not fatal.",
+        "Validate CodeRabbit config against https://coderabbit.ai/integrations/schema.v2.json. Adding `# yaml-language-server: $schema=...` to the file gives editor validation.",
+        "CodeRabbit's included allowance is 1 review per hour, so a config problem is worth fixing before pushing more commits."
+      ]
+    },
+    "friction": [
+      "The user's suspicion that the config was 'breaking something' was only partly right: the warning was cosmetic and CodeRabbit used all valid settings.",
+      "The transcript does not show whether the schema check confirmed the key was never valid or had been deprecated."
+    ],
+    "open_items": [
+      "The config PR is a draft and still needs review and merge.",
+      "The `# yaml-language-server: $schema` header could be added to `.coderabbit.yaml` to catch bad keys earlier. This was not done."
+    ]
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-03T11:34:45.625608Z",
+    "agent_lines": 0,
+    "agent_removed": 2,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 0,
+    "total_lines_changed": 2,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
