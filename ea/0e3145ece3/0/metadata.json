@@ -1,0 +1,64 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "ea0e3145ece3",
+  "session_id": "363f21ff-2002-477e-b1da-a17bd757b6e2",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T11:20:32.921405Z",
+  "branch": "fix/soak-renewal-and-devnet-retry",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "tests/web-e2e/staging/soak/markers.spec.ts",
+    "tests/web-e2e/staging/soak/markers.test.ts",
+    "tests/web-e2e/staging/soak/markers.ts",
+    "tests/web-e2e/staging/soak/reasons.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "bdd4da8fca9b",
+  "checkpoint_transcript_start": 307,
+  "transcript_lines_at_start": 307,
+  "compact_transcript_start": 25,
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 10461,
+    "cache_read_tokens": 857656,
+    "output_tokens": 2017,
+    "api_call_count": 6
+  },
+  "summary": {
+    "intent": "Finish a PR in the web-e2e staging soak test area: verify that a subagent's security-review fold (a helper `renewedSince`) was committed, run checks, and push it.",
+    "outcome": "Found that the subagent had stopped before committing the review fold. Ran unit tests, typecheck, eslint and prettier, confirmed that unit tests run in the `ci-web.yml` gate, then committed and pushed the fold and read the PR body. The transcript does not show the results of the checks.",
+    "learnings": {
+      "repo": [
+        "web-e2e staging soak helpers live in tests/web-e2e/staging/soak/ (markers.ts, reasons.ts, with unit tests in markers.test.ts and a spec in markers.spec.ts).",
+        "Unit tests for web-e2e helpers run in the `ci-web.yml` CI gate."
+      ],
+      "code": [
+        {
+          "path": "tests/web-e2e/staging/soak/markers.ts",
+          "finding": "Added the tested helper `renewedSince` as part of the security-review fold. The transcript gives no line numbers."
+        }
+      ],
+      "workflow": [
+        "Subagents can stop before committing their work. Check git state (branch, commits, uncommitted diff) yourself rather than trusting the agent's summary.",
+        "Before pushing, run unit tests, typecheck, eslint and prettier, and check which CI gate runs the tests."
+      ]
+    },
+    "friction": [
+      "The subagent returned only the security review and left the review fold uncommitted, so the main session had to verify and push it."
+    ],
+    "open_items": []
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-03T11:20:25.593921Z",
+    "agent_lines": 27,
+    "agent_removed": 6,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 27,
+    "total_lines_changed": 33,
+    "agent_percentage": 100,
+    "metric_version": 2
+  }
+}
