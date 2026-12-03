@@ -1,0 +1,101 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "77811324711c",
+  "session_id": "363f21ff-2002-477e-b1da-a17bd757b6e2",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T11:14:45.891128Z",
+  "branch": "fix/soak-renewal-and-devnet-retry",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "tests/web-e2e/staging/loginRetry.test.ts",
+    "tests/web-e2e/staging/loginRetry.ts",
+    "tests/web-e2e/staging/soak/markers.spec.ts",
+    "tests/web-e2e/staging/soak/markers.ts",
+    "tests/web-e2e/staging/soak/reasons.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "bdd4da8fca9b",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 42,
+    "cache_creation_tokens": 110974,
+    "cache_read_tokens": 2217295,
+    "output_tokens": 21259,
+    "api_call_count": 20
+  },
+  "summary": {
+    "intent": "Analyze two-plus weeks of nightly CI run failures in the CipherBox repo to find common failure patterns, then act on the findings (comment on existing issue, file follow-up issues, open a fix PR).",
+    "outcome": "Identified 4 recurring causes (macOS runner starvation, Web3Auth DEVNET errors, cross-client second-session timeout, soak republish-missed test bug) plus reporting faults. Posted evidence on #2353, filed #2566-#2568, and delegated a PR for the soak marker and DEVNET retry fixes.",
+    "learnings": {
+      "repo": [
+        "Nightly failures were not caused by merges: head commit 739f8cd7f6 was constant 11-05 to 11-30 and the nightly both passed and failed on it.",
+        "'The job was not acquired by Runner of type hosted' after ~15min is GitHub macOS arm64 capacity, not a job timeout (job limits are 45/60/180 min).",
+        "The nightly `report` job only triggers on result `failure`; slots with no runner end as `cancelled`, so those nights were skipped and not recorded in tracking issue #2550.",
+        "Soak report job can succeed (comment on #2551) while its `reported=true` output fails to propagate to the nightly, giving a false 'report finished: false' (likely tied to the abandoned macOS leg).",
+        "Nightly cron is 06:00 UTC but runs actually start 11:00-18:00 UTC, and 12-01 had no run.",
+        "ci-e2e.yml has no PR trigger, so only the nightly exercises the cross-client suite.",
+        "Cross-client second-session timeout matches issue #2353; #2540 diagnostics show first session journaled the write, pointing to the second session not publishing the journaled op."
+      ],
+      "code": [
+        {
+          "path": "tests/web-e2e/staging/soak/markers.ts",
+          "line": 14,
+          "end_line": 20,
+          "finding": "Test models renewal at EOL_RENEW_THRESHOLD (30 days left) while the engine walk uses WALK_WINDOW (60 days per ADR 0061 / blueprint/engine.md), so markers renew about every 30 days; the test is wrong, not the engine."
+        },
+        {
+          "path": "tests/web-e2e/staging/soak/markers.spec.ts",
+          "line": 156,
+          "finding": "The [republish-missed] check requires the sequence to be exactly ledger + 1, which fails once a marker has renewed twice (10-02 marker went to seq 3 on ~12-02), so it fails every night from 12-03."
+        },
+        {
+          "path": "tests/web-e2e/staging/loginRetry.ts",
+          "line": 23,
+          "finding": "DEVNET_FAULTS lacks 'Error occurred while getting node index' and 'could not cast in castOrUnmarshal', so those Web3Auth DEVNET failures were not retried."
+        }
+      ],
+      "workflow": [
+        "Verify the highest-impact subagent claim directly in code before reporting it.",
+        "Parallel subagents were useful for reading large job logs per workflow area.",
+        "File issues before the fix PR so the PR can close them.",
+        "Confirm with the user before posting to GitHub; nothing was posted until approval."
+      ]
+    },
+    "friction": [
+      "zsh variable did not word-split when filing issues, requiring the commands to be rerun with the flag written out.",
+      "Logs for some failures (desktop-marker-unpublished on 11-17) had expired, leaving causes unknown.",
+      "One failure (desktop-marker-missing on 11-18) had no trace.",
+      "The agent's mechanism for the false 'report finished: false' was not proven."
+    ],
+    "open_items": [
+      "Confirm cause 4 prediction: tonight's nightly should fail on [republish-missed].",
+      "Cause 3 (cross-client second-session timeout, #2353) remains unresolved; the exact layer where the journaled op is not published is unproven.",
+      "Fix the nightly report job to handle cancelled slots and the soak `reported` output propagation (issue filed, not fixed).",
+      "Investigate the start-time drift versus the 06:00 UTC cron and the missing 12-01 run.",
+      "Unknown-cause failures (desktop-marker-unpublished, desktop-marker-missing) need better logging/retention.",
+      "The delegated PR for causes 4 and 2 was started by an agent and its final result was not seen in the transcript."
+    ]
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-03T11:14:31.930533Z",
+    "agent_lines": 18,
+    "agent_removed": 4,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 18,
+    "total_lines_changed": 22,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}

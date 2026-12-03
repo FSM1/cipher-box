@@ -1,0 +1,30 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "77811324711c",
+  "strategy": "manual-commit",
+  "branch": "fix/soak-renewal-and-devnet-retry",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "tests/web-e2e/staging/loginRetry.test.ts",
+    "tests/web-e2e/staging/loginRetry.ts",
+    "tests/web-e2e/staging/soak/markers.spec.ts",
+    "tests/web-e2e/staging/soak/markers.ts",
+    "tests/web-e2e/staging/soak/reasons.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/77/811324711c/0/metadata.json",
+      "transcript": "/77/811324711c/0/full.jsonl",
+      "compact_transcript": "/77/811324711c/0/transcript.jsonl",
+      "content_hash": "/77/811324711c/0/content_hash.txt",
+      "prompt": "/77/811324711c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 42,
+    "cache_creation_tokens": 110974,
+    "cache_read_tokens": 2217295,
+    "output_tokens": 21259,
+    "api_call_count": 20
+  }
+}
