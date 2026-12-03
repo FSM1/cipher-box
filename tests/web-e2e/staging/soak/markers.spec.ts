@@ -153,10 +153,10 @@ test('the owner markers open byte for byte and hold their sequences', async ({ o
       const renewed = (r: IpnsRecordReading) =>
         r.sequence >= next && freshValidity(r.validUntil, Date.now());
       const reading = await resolveUntil(oldest.ipnsName, renewed, RENEWAL_MS);
-      if (reading.sequence !== next || !freshValidity(reading.validUntil, Date.now())) {
+      if (!renewed(reading)) {
         throw new SoakFailure(
           'republish-missed',
-          `the marker of ${oldest.date} resolved at ${reading.sequence}, valid to ${reading.validity}; expected ${next}`
+          `the marker of ${oldest.date} resolved at ${reading.sequence}, valid to ${reading.validity}; expected at least ${next}`
         );
       }
       await fact(

@@ -11,7 +11,7 @@ import { SoakFailure } from './reasons';
 /** The newest markers the owner vault keeps; the older ones go to the bin. */
 export const MARKER_CAP = 90;
 
-/** A marker older than this has passed its renewal point (EOL window 90, renewal at 30 left). */
+/** Past this age the first 90-day EOL has under 30 days left; the renewal walk renews at 60 left. */
 const REPUBLISH_AFTER_DAYS = 60;
 
 export const DAY_MS = 86_400_000;

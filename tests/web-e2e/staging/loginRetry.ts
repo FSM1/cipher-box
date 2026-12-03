@@ -15,6 +15,8 @@ export type DevnetFault =
   | 'node-busy'
   | 'key-assign'
   | 'key-broadcast'
+  | 'params-cast'
+  | 'node-index'
   | 'rss-envelope'
   | 'key-timeout'
   | 'node-fetch'
@@ -29,6 +31,8 @@ const DEVNET_FAULTS: ReadonlyArray<readonly [DevnetFault, RegExp]> = [
   ['node-busy', /all auth network nodes are currently busy/i],
   ['key-assign', /failed to fetch key assign result/i],
   ['key-broadcast', /unable to assign key\b.*could not broadcast/i],
+  ['params-cast', /could not cast in castOrUnmarshal/i],
+  ['node-index', /error occurred while getting node index/i],
   // The Torus SDK decrypt helper got no share envelope: from rss-client round 1 or
   // recover, or @tkey/tss getTSSShare.
   ['rss-envelope', /reading 'ciphertext'/i],
